@@ -7,13 +7,17 @@ import { HomePage } from './home.page';
 import { HomePageRoutingModule } from './home-routing.module';
 
 
+// ... otros imports
+
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    HomePageRoutingModule
+    HomePageRoutingModule,
+    HomePage // <-- ¡AQUÍ ESTÁ LA SOLUCIÓN! Se importa, no se declara.
   ],
-  declarations: [HomePage]
+  declarations: [] // <-- Dejas este array vacío.
 })
 export class HomePageModule {}
+

@@ -1,20 +1,68 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
     <ion-title>
-      Blank
+      GPS en Tiempo Real
     </ion-title>
-  </ion-toolbar>
-</ion-header>
+  </ion-toolbar></ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Estado del Permiso</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Estado actual: <strong>{{ permissionStatus }}</strong></p>
+      <!-- Mostrar el botón solo si el permiso no está concedido -->
+      <ion-button *ngIf="permissionStatus !== 'granted'" (click)="requestPermissions()" expand="block">
+        Solicitar Permiso de Ubicación
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Control de Seguimiento</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <!-- Mostrar botones solo si tenemos permiso -->
+      <div *ngIf="permissionStatus === 'granted'">
+        <ion-button (click)="toggleTracking()" expand="block" [color]="isTracking ? 'danger' : 'success'">
+          {{ isTracking ? 'Detener Seguimiento' : 'Iniciar Seguimiento' }}
+        </ion-button>
+      </div>
+      <p *ngIf="permissionStatus !== 'granted'">Debes conceder permisos para poder iniciar el seguimiento.</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="currentLocation">
+    <ion-card-header>
+      <ion-card-title>Ubicación Actual</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+          <ion-label>Latitud:</ion-label>
+          <ion-note slot="end">{{ currentLocation.coords.latitude }}</ion-note>
+        </ion-item>
+        <ion-item>
+          <ion-label>Longitud:</ion-label>
+          <ion-note slot="end">{{ currentLocation.coords.longitude }}</ion-note>
+        </ion-item>
+        <ion-item>
+          <ion-label>Altitud:</ion-label>
+          <ion-note slot="end">{{ currentLocation.coords.altitude }}</ion-note>
+        </ion-item>
+         <ion-item>
+          <ion-label>Velocidad:</ion-label>
+          <ion-note slot="end">{{ currentLocation.coords.speed }} m/s</ion-note>
+        </ion-item>
+        <ion-item>
+          <ion-label>Última actualización:</ion-label>
+          <ion-note slot="end">{{ currentLocation.timestamp | date:'HH:mm:ss' }}</ion-note>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>
